@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>NSEP 成果归档 | NSEP 成果共享平台</title>
+    <meta
+      name="description"
+      content="NSEP 成果归档页面，支持按关键词、期数、项目类型、成果形式和学院筛选往届项目。"
+    />
+    <link rel="stylesheet" href="./css/style.css" />
+  </head>
+  <body data-page="archive">
+    <header class="site-header">
+      <div class="container header-inner">
+        <a class="brand" href="./index.html" aria-label="返回首页">
+          <span class="brand-mark">聚沙成塔</span>
+          <span class="brand-sub">NSEP</span>
+        </a>
+        <nav class="nav-links" aria-label="主导航">
+          <a data-nav="home" href="./index.html">首页</a>
+          <a data-nav="archive" href="./archive.html">成果归档</a>
+          <a data-nav="tools" href="./tools.html">常用工具</a>
+          <a data-nav="guide" href="./guide.html">方法指导</a>
+          <a data-nav="feedback" href="./feedback.html">学生评价</a>
+          <a data-nav="about" href="./about.html">关于平台</a>
+        </nav>
+      </div>
+    </header>
+
+    <main>
+      <section class="page-hero">
+        <div class="container">
+          <div class="surface-card page-hero-card archive-hero-card">
+            <h1>NSEP 成果归档</h1>
+            <p class="section-desc">
+              将往届项目的推文、报告、表格、附件和经验整理为标准化成果卡片，方便后续团队查询、复用和迭代。
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <section class="section archive-section">
+        <div class="container">
+          <div class="tab-bar" role="tablist" aria-label="成果归档内容">
+            <button class="tab-button is-active" type="button" data-tab-target="projects">全部成果</button>
+            <button class="tab-button" type="button" data-tab-target="topics">专题归档</button>
+            <button class="tab-button" type="button" data-tab-target="standard">归档标准</button>
+          </div>
+
+          <div class="tab-panel is-active" id="tab-projects">
+            <div class="filter-shell surface-card">
+              <div class="filter-grid">
+                <label class="field-group">
+                  <span>关键词搜索</span>
+                  <input id="archiveSearch" class="form-control" type="search" placeholder="搜索项目名称、简介、标签、学院" />
+                </label>
+                <label class="field-group">
+                  <span>按期数筛选</span>
+                  <select id="archivePeriod" class="form-control"></select>
+                </label>
+                <label class="field-group">
+                  <span>按项目类型筛选</span>
+                  <select id="archiveType" class="form-control"></select>
+                </label>
+                <label class="field-group">
+                  <span>按成果形式筛选</span>
+                  <select id="archiveFormat" class="form-control"></select>
+                </label>
+                <label class="field-group">
+                  <span>按学院筛选</span>
+                  <select id="archiveCollege" class="form-control"></select>
+                </label>
+              </div>
+              <div class="filter-actions">
+                <p id="archiveSummary" class="filter-summary">共 0 个项目</p>
+                <button id="archiveReset" class="button button-secondary" type="button">重置筛选</button>
+              </div>
+            </div>
+
+            <div class="archive-grid" id="archiveProjectGrid"></div>
+            <div class="empty-panel hidden" id="archiveEmpty">
+              <h3>暂无符合条件的成果</h3>
+              <p>可以尝试放宽筛选条件，或点击“重置筛选”查看全部示例项目。</p>
+            </div>
+          </div>
+
+          <div class="tab-panel" id="tab-topics">
+            <div class="topic-grid" id="archiveTopicGrid"></div>
+          </div>
+
+          <div class="tab-panel" id="tab-standard">
+            <div class="surface-card standard-card">
+              <div class="section-heading compact">
+                <p class="eyebrow">归档说明</p>
+                <h2>一个项目如何被整理入库</h2>
+                <p class="section-desc">
+                  平台后续以统一字段整理项目资料，保证每一条成果都能被检索、理解和复用。
+                </p>
+              </div>
+              <div class="standard-grid" id="archiveStandardGrid"></div>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <div class="modal hidden" id="detailModal" aria-hidden="true">
+      <div class="modal-backdrop" data-close-modal></div>
+      <div class="modal-dialog" role="dialog" aria-modal="true" aria-labelledby="detailTitle">
+        <button class="modal-close" type="button" aria-label="关闭详情" data-close-modal>×</button>
+        <div id="modalContent"></div>
+      </div>
+    </div>
+
+    <script src="./js/runtime-local-20260527.js"></script>
+  </body>
+</html>

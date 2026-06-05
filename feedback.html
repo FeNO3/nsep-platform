@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>学生评价与反馈 | NSEP 成果共享平台</title>
+    <meta
+      name="description"
+      content="展示平台内测评价与需求反馈的 NSEP 学生评价与反馈页面。"
+    />
+    <link rel="stylesheet" href="./css/style.css" />
+  </head>
+  <body data-page="feedback">
+    <header class="site-header">
+      <div class="container header-inner">
+        <a class="brand" href="./index.html" aria-label="返回首页">
+          <span class="brand-mark">聚沙成塔</span>
+          <span class="brand-sub">NSEP</span>
+        </a>
+        <nav class="nav-links" aria-label="主导航">
+          <a data-nav="home" href="./index.html">首页</a>
+          <a data-nav="archive" href="./archive.html">成果归档</a>
+          <a data-nav="tools" href="./tools.html">常用工具</a>
+          <a data-nav="guide" href="./guide.html">方法指导</a>
+          <a data-nav="feedback" href="./feedback.html">学生评价</a>
+          <a data-nav="about" href="./about.html">关于平台</a>
+        </nav>
+      </div>
+    </header>
+
+    <main>
+      <section class="page-hero">
+        <div class="container">
+          <div class="surface-card page-hero-card feedback-hero-card">
+            <h1>学生评价与反馈</h1>
+            <p class="section-desc">
+              收集同学对平台使用体验、NSEP 选题需求和成果复用效果的反馈，为后续迭代提供依据。
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <section class="section">
+        <div class="container section-stack">
+          <section class="surface-card feedback-section-card">
+            <div class="section-heading compact feedback-section-header">
+              <div>
+                <h2>学生评价</h2>
+              </div>
+              <div class="review-carousel-controls">
+                <button class="button button-primary" type="button" id="openReviewComposer">写评价</button>
+                <button class="button button-secondary" type="button" id="reviewPrev">上一组</button>
+                <span class="review-counter" id="reviewCounter">第 1 组 / 共 1 组</span>
+                <button class="button button-secondary" type="button" id="reviewNext">下一组</button>
+              </div>
+            </div>
+            <div class="review-progress" aria-hidden="true">
+              <span id="reviewProgress"></span>
+            </div>
+            <div class="review-grid" id="reviewGrid"></div>
+          </section>
+
+          <section class="surface-card feedback-section-card" id="submit-need">
+            <div class="section-heading compact feedback-section-header">
+              <div>
+                <h2>选题方向</h2>
+              </div>
+              <div class="review-carousel-controls">
+                <button class="button button-secondary" type="button" id="needPrev">上一组</button>
+                <span class="review-counter" id="needCounter">第 1 组 / 共 1 组</span>
+                <button class="button button-secondary" type="button" id="needNext">下一组</button>
+              </div>
+            </div>
+            <div class="review-progress need-progress" aria-hidden="true">
+              <span id="needProgress"></span>
+            </div>
+            <div class="need-grid" id="needGrid"></div>
+          </section>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <div class="container footer-inner">
+        <p>学生评价与反馈页 · 展示同学反馈与后续可继续推进的选题方向</p>
+        <p class="footer-muted">当前页面中的评价与选题方向都可继续通过数据文件补充或替换。</p>
+      </div>
+    </footer>
+
+    <div class="modal hidden" id="reviewComposerModal" aria-hidden="true">
+      <div class="modal-backdrop" data-close-review-modal></div>
+      <div class="modal-dialog review-compose-dialog" role="dialog" aria-modal="true" aria-labelledby="reviewComposerTitle">
+        <button class="modal-close" type="button" aria-label="关闭写评价弹窗" data-close-review-modal>×</button>
+        <section class="modal-section">
+          <h2 id="reviewComposerTitle">写评价</h2>
+          <p>写下你对这个平台的使用感受，提交后会自动显示在学生评价区。</p>
+        </section>
+        <section class="modal-section">
+          <form id="reviewComposerForm" class="review-compose-form">
+            <label class="review-compose-label" for="reviewType">
+              评价类型
+              <select id="reviewType" class="review-compose-select">
+                <option value="positive">使用反馈</option>
+                <option value="improve">改进建议</option>
+              </select>
+            </label>
+            <label class="review-compose-label" for="reviewContent">
+              评价内容
+              <textarea
+                id="reviewContent"
+                class="review-compose-textarea"
+                rows="5"
+                maxlength="120"
+                placeholder="写一句你对平台的看法，比如哪里好用、哪里还可以继续改。"
+                required
+              ></textarea>
+            </label>
+            <div class="review-compose-actions">
+              <p class="review-compose-hint" id="reviewComposerHint">提交后会自动编号为新的同学评价。</p>
+              <button class="button button-primary" type="submit">提交评价</button>
+            </div>
+          </form>
+        </section>
+      </div>
+    </div>
+
+    <script src="./js/runtime-local-20260527.js"></script>
+  </body>
+</html>
